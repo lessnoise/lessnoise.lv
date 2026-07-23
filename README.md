@@ -1,3 +1,3 @@
 # LessNoise landing page
 
-Lapas statiska mājaslapa domēnam `lessnoise.lv`.
+Statiska mājaslapa domēnam `lessnoise.lv`.

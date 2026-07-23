@@ -1,132 +1,104 @@
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const encodedEmail = ["ZWRn","YXJz","QGxl","c3Nu","b2lz","ZS5s","dg=="].join("");
+const email = window.atob(encodedEmail);
 
-/**
- * E-pasta aizsardzība pret vienkāršiem scraperiem.
- *
- * Adrese nav ierakstīta HTML avotā. Tā tiek atkodēta un ievietota
- * tikai pēc tam, kad pārlūks ir ielādējis JavaScript.
- *
- * Tas nav absolūta aizsardzība pret botiem, kuri izpilda JavaScript,
- * bet samazina primitīvas e-pasta adrešu ievākšanas risku.
- */
-function initialiseProtectedEmail() {
-  const encodedParts = [
-    "ZWRn",
-    "YXJz",
-    "QGxl",
-    "c3Nu",
-    "b2lz",
-    "ZS5s",
-    "dg=="
-  ];
-
-  const encodedEmail = encodedParts.join("");
-  const email = window.atob(encodedEmail);
-
-  document.querySelectorAll(".js-email-link").forEach(link => {
-    link.href = `mailto:${email}`;
-  });
-
-  document.querySelectorAll(".js-email-text").forEach(element => {
-    element.textContent = email;
-  });
-}
-
-const carousel = document.querySelector("[data-carousel]");
-const track = carousel?.querySelector("[data-track]");
-const cards = [...(track?.children ?? [])];
-const previousButton = carousel?.querySelector("[data-prev]");
-const nextButton = carousel?.querySelector("[data-next]");
-const progress = carousel?.querySelector("[data-progress]");
-
-let index = 0;
-let autoplay;
-
-function visibleCards() {
-  if (window.innerWidth <= 620) return 1;
-  if (window.innerWidth <= 900) return 2;
-  return 3;
-}
-
-function maxIndex() {
-  return Math.max(0, cards.length - visibleCards());
-}
-
-function cardStep() {
-  if (!cards[0] || !track) return 0;
-  const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
-  return cards[0].getBoundingClientRect().width + gap;
-}
-
-function updateCarousel() {
-  index = Math.min(index, maxIndex());
-  track.style.transform = `translateX(-${index * cardStep()}px)`;
-
-  const denominator = Math.max(1, maxIndex());
-  const ratio = index / denominator;
-  const available = 100 - (100 / cards.length);
-  progress.style.transform = `translateX(${ratio * available}%)`;
-}
-
-function next() {
-  index = index >= maxIndex() ? 0 : index + 1;
-  updateCarousel();
-}
-
-function previous() {
-  index = index <= 0 ? maxIndex() : index - 1;
-  updateCarousel();
-}
-
-function startAutoplay() {
-  stopAutoplay();
-  autoplay = window.setInterval(next, 4200);
-}
-
-function stopAutoplay() {
-  window.clearInterval(autoplay);
-}
-
-previousButton?.addEventListener("click", () => {
-  previous();
-  startAutoplay();
-});
-
-nextButton?.addEventListener("click", () => {
-  next();
-  startAutoplay();
-});
-
-carousel?.addEventListener("mouseenter", stopAutoplay);
-carousel?.addEventListener("mouseleave", startAutoplay);
-carousel?.addEventListener("focusin", stopAutoplay);
-carousel?.addEventListener("focusout", startAutoplay);
-
-let touchStartX = 0;
-carousel?.addEventListener("touchstart", event => {
-  touchStartX = event.touches[0].clientX;
-}, { passive: true });
-
-carousel?.addEventListener("touchend", event => {
-  const delta = event.changedTouches[0].clientX - touchStartX;
-  if (Math.abs(delta) < 45) return;
-  delta < 0 ? next() : previous();
-  startAutoplay();
-}, { passive: true });
-
-window.addEventListener("resize", updateCarousel);
-
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  }
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
-initialiseProtectedEmail();
+document.querySelectorAll(".js-email-link").forEach(link => { link.href = `mailto:${email}`; });
+document.querySelectorAll(".js-email-text").forEach(element => { element.textContent = email; });
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-updateCarousel();
-startAutoplay();
+const header = document.querySelector("[data-header]");
+const progress = document.querySelector("[data-scroll-progress]");
+let scrollFrame;
+
+function updateScrollUI() {
+  const top = window.scrollY;
+  const available = document.documentElement.scrollHeight - window.innerHeight;
+  header?.classList.toggle("scrolled", top > 24);
+  if (progress) progress.style.transform = `scaleX(${available > 0 ? Math.min(1, top / available) : 0})`;
+  scrollFrame = null;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollUI);
+}, { passive: true });
+updateScrollUI();
+
+const menuButton = document.querySelector("[data-menu-toggle]");
+const nav = document.querySelector("[data-nav]");
+
+function closeMenu() {
+  menuButton?.setAttribute("aria-expanded", "false");
+  nav?.classList.remove("open");
+}
+
+menuButton?.addEventListener("click", () => {
+  const open = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!open));
+  nav?.classList.toggle("open", !open);
+});
+nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+
+const reveals = document.querySelectorAll(".reveal");
+if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+  reveals.forEach(element => element.classList.add("visible"));
+} else {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px" });
+  reveals.forEach(element => revealObserver.observe(element));
+}
+
+const navLinks = [...(nav?.querySelectorAll('a[href^="#"]') ?? [])];
+const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+  });
+}, { rootMargin: "-35% 0px -55%" });
+sections.forEach(section => sectionObserver.observe(section));
+
+const glow = document.querySelector("[data-cursor-glow]");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+let glowFrame;
+window.addEventListener("pointermove", event => {
+  if (!glow || !finePointer.matches || reduceMotion.matches) return;
+  const { clientX, clientY } = event;
+  glow.classList.add("active");
+  if (glowFrame) cancelAnimationFrame(glowFrame);
+  glowFrame = requestAnimationFrame(() => {
+    glow.style.left = `${clientX}px`;
+    glow.style.top = `${clientY}px`;
+  });
+}, { passive: true });
+document.documentElement.addEventListener("mouseleave", () => glow?.classList.remove("active"));
+
+document.querySelector("[data-quote-form]")?.addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const subject = `Piedāvājuma pieprasījums — ${data.get("category")}`;
+  const body = [
+    `Vārds / uzņēmums: ${data.get("name")}`,
+    `E-pasts: ${data.get("email")}`,
+    `Kategorija: ${data.get("category")}`,
+    `Apjoms: ${data.get("quantity") || "Nav norādīts"}`,
+    `Termiņš: ${data.get("deadline") || "Nav norādīts"}`,
+    "",
+    "Par projektu:",
+    data.get("message")
+  ].join("\n");
+  window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const note = form.querySelector("[data-form-note]");
+  if (note) note.textContent = "Pieprasījums sagatavots jūsu e-pasta lietotnē.";
+});
+
+document.addEventListener("visibilitychange", () => {
+  document.documentElement.classList.toggle("page-hidden", document.hidden);
+});
