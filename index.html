@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LessNoise — drukas, iepakojuma un reklāmas materiālu risinājumi uzņēmumiem.">
+  <meta name="theme-color" content="#07111f">
+
+  <title>LessNoise — drukas risinājumi</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="LessNoise sākumlapa">
+      <img src="logo.svg" alt="" width="38" height="38">
+      <span>LessNoise</span>
+    </a>
+
+    <nav aria-label="Galvenā navigācija">
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#pieeja">Mūsu pieeja</a>
+      <a class="nav-contact js-email-link" href="#kontakti">Sazināties</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Druka · Iepakojums · Reklāma</p>
+        <h1>Ideja līdz gatavam drukas risinājumam.</h1>
+        <p class="hero-text">
+          Palīdzam uzņēmumiem realizēt kvalitatīvus drukas, iepakojuma un reklāmas materiālus —
+          pārskatāmi, precīzi un bez lieka trokšņa.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary js-email-link" href="#kontakti">
+            Rakstīt Edgaram
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-ghost" href="#pakalpojumi">Apskatīt iespējas</a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="ring ring-one"></div>
+        <div class="ring ring-two"></div>
+        <div class="ring ring-three"></div>
+        <div class="signal">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-label">
+          <small>Less noise.</small>
+          <strong>More impact.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="pakalpojumi">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">Ko varam realizēt</p>
+          <h2>Drukas risinājumi dažādām biznesa vajadzībām.</h2>
+        </div>
+        <p>
+          No ikdienas materiāliem līdz nestandarta iepakojumam un lielformāta reklāmai.
+        </p>
+      </div>
+
+      <div class="carousel reveal" data-carousel>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-button" data-prev aria-label="Iepriekšējais pakalpojums">←</button>
+          <div class="carousel-progress" aria-hidden="true">
+            <span data-progress></span>
+          </div>
+          <button type="button" class="carousel-button" data-next aria-label="Nākamais pakalpojums">→</button>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" data-track>
+            <article class="service-card">
+              <span class="service-index">01</span>
+              <h3>Drukas materiāli</h3>
+              <p>Vizītkartes, bukleti, katalogi, skrejlapas, plakāti un citi poligrāfijas darbi.</p>
+              <div class="card-line"></div>
+            </article>
+
+            <article class="service-card">
+              <span class="service-index">02</span>
+              <h3>Iepakojums</h3>
+              <p>Kastes, uzlīmes, etiķetes, maisiņi un individuāli pielāgoti iepakojuma risinājumi.</p>
+              <div class="card-line"></div>
+            </article>
+
+            <article class="service-card">
+              <span class="service-index">03</span>
+              <h3>Reklāmas materiāli</h3>
+              <p>Baneri, stendi, izkārtnes, roll-up sistēmas un materiāli pārdošanas vietām.</p>
+              <div class="card-line"></div>
+            </article>
+
+            <article class="service-card">
+              <span class="service-index">04</span>
+              <h3>Personalizēti risinājumi</h3>
+              <p>Nestandarta formāti, īpaši materiāli un produkcijas pielāgošana konkrētam projektam.</p>
+              <div class="card-line"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach section" id="pieeja">
+      <div class="approach-panel reveal">
+        <div class="approach-copy">
+          <p class="eyebrow">Vienkāršs process</p>
+          <h2>Viens kontakts visam projektam.</h2>
+          <p>
+            Jūs pastāstāt par vajadzību, apjomu un termiņu. Mēs palīdzam atrast piemērotāko
+            izpildījumu un koordinējam procesu līdz gatavam rezultātam.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li><span>01</span><strong>Uzdevums</strong><small>Ideja, specifikācija un termiņš</small></li>
+          <li><span>02</span><strong>Risinājums</strong><small>Materiāli, tehnoloģija un piedāvājums</small></li>
+          <li><span>03</span><strong>Realizācija</strong><small>Ražošana, kvalitātes kontrole un piegāde</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact section" id="kontakti">
+      <div class="contact-card reveal">
+        <p class="eyebrow">Sāksim sarunu</p>
+        <h2>Pastāstiet par savu nākamo projektu.</h2>
+        <a class="contact-email js-email-link" href="#kontakti" aria-label="Rakstīt e-pastu Edgaram">
+          <span class="js-email-text">Rādīt e-pastu</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="contact-note">Atbildēsim ar precizējošiem jautājumiem un nākamajiem soļiem.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top">
+      <img src="logo.svg" alt="" width="30" height="30">
+      <span>LessNoise</span>
+    </a>
+    <p>© <span id="year"></span> LessNoise. Visas tiesības aizsargātas.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
